@@ -1,0 +1,28 @@
+# LaTeX temporary files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.xdv
+
+# Generated PDFs are ignored by default
+*.pdf
+
+# Keep public preview and demo PDFs
+!assets/latex/physics-handout-template.pdf
+!examples/**/*.pdf
+
+# Private teaching material
+private/
+local-profile.md
+question-bank/
+output/
+
+# OS and editor files
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

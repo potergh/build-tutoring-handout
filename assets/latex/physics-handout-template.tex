@@ -1,0 +1,124 @@
+\documentclass[12pt,a4paper]{ctexart}
+\usepackage[left=1.9cm,right=1.9cm,top=1.8cm,bottom=1.8cm]{geometry}
+\usepackage{amsmath,amssymb,graphicx,tabularx,array,booktabs,enumitem,fancyhdr,lastpage,xcolor,tikz,setspace,hyperref,needspace}
+\usetikzlibrary{arrows.meta,calc,positioning}
+\hypersetup{hidelinks}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.18em}
+\linespread{1.1}
+\renewcommand{\arraystretch}{1.22}
+
+\providecommand{\CourseTitle}{初中物理家教讲义}
+\providecommand{\TopicTitle}{LaTeX 母版演示}
+\providecommand{\LessonCode}{PHY-DEMO}
+\providecommand{\RevisionDate}{2026-08-23}
+
+\newif\ifteacher
+\ifdefined\BuildTeacher\teachertrue\else\teacherfalse\fi
+\newcommand{\ModeName}{\ifteacher 教师版\else 学生版\fi}
+
+\pagestyle{fancy}
+\fancyhf{}
+\setlength{\headheight}{14pt}
+\lhead{\small\TopicTitle}
+\rhead{\small\LessonCode\quad\ModeName}
+\cfoot{第 \thepage 页\quad 共 \pageref{LastPage} 页}
+
+\newcommand{\blank}[1][2.2cm]{\underline{\hspace{#1}}}
+\newcommand{\studentonly}[1]{\ifteacher\else#1\fi}
+\newcommand{\answercontent}[2][1.3cm]{%
+  \ifteacher\par\smallskip\noindent\fcolorbox{black!45}{black!3}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\textbf{教师答案：}#2}}\par\smallskip
+  \else\par\vspace{#1}\fi}
+\newcommand{\exerciseanswer}[1]{\ifteacher\par\noindent{\small\textbf{答案与提示：}#1}\par\smallskip\fi}
+\newcommand{\teacherprompt}[1]{\ifteacher\par\noindent{\small\color{black!70}\textbf{讲课提示：}#1}\par\smallskip\fi}
+\newcommand{\questionmeta}[3]{\par\smallskip\noindent\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xrr@{}}
+  {\footnotesize\color{gray}题源：#1}&{\footnotesize\color{gray}难度：#2}&{\footnotesize\color{gray}编号：#3}
+  \end{tabularx}\par\smallskip}
+\newcommand{\paperpart}[1]{\begin{center}{\large\bfseries #1}\end{center}\vspace{-.2em}}
+\newcommand{\lessonsection}[1]{\Needspace{5\baselineskip}\par\vspace{.65em}\noindent{\bfseries #1}\par\vspace{.22em}}
+\newcommand{\knowledgebox}[2]{\par\smallskip\noindent\fcolorbox{black!35}{black!2}{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{\textbf{#1}\quad #2}}\par\smallskip}
+\newcommand{\practicehead}{\Needspace{5\baselineskip}\par\smallskip\noindent{\bfseries 随堂练习}\par\smallskip}
+\newcounter{example}
+\newcommand{\example}[1]{\refstepcounter{example}\Needspace{8\baselineskip}\par\vspace{.6em}\noindent\textbf{例题 \theexample\quad #1}\par}
+\newcommand{\examplequestion}[1]{\par\smallskip\noindent\textbf{题目：}\begin{minipage}[t]{\dimexpr\linewidth-3.2em\relax}\setstretch{1.28}#1\end{minipage}\par}
+\newcommand{\thinkingcontent}[2][.8cm]{\par\textbf{思路}\answercontent[#1]{#2}}
+\newcommand{\solutioncontent}[2][1.4cm]{\par\textbf{解答}\answercontent[#1]{#2}}
+\newcommand{\methodcontent}[2][.6cm]{\par\textbf{易错提醒}\answercontent[#1]{#2}}
+\newcounter{exercise}
+\newcommand{\resetexercise}{\setcounter{exercise}{0}}
+\newcommand{\exercise}[1]{\refstepcounter{exercise}\Needspace{4\baselineskip}\par\vspace{.28em}\noindent
+  \makebox[2.4em][l]{\textbf{\theexercise．}}\begin{minipage}[t]{\dimexpr\linewidth-2.4em\relax}\setstretch{1.3}#1\end{minipage}\par\smallskip}
+\newcommand{\choicefour}[4]{\par\begin{tabularx}{\linewidth}{@{}XXXX@{}}A．#1&B．#2&C．#3&D．#4\end{tabularx}\par}
+
+\begin{document}
+\begin{center}
+  {\LARGE\bfseries \CourseTitle}\\[.35em]
+  {\Large\bfseries \TopicTitle}\\[.6em]
+  \begin{tabular}{p{4.2cm}p{4.2cm}p{4.2cm}}
+  姓名：\blank[2.5cm]&日期：\blank[2.5cm]&用时：\blank[2.5cm]
+  \end{tabular}\\[.45em]
+  {\small 讲义编号：\LessonCode\quad 版本日期：\RevisionDate\quad \ModeName}
+\end{center}
+
+\lessonsection{学习目标}
+\begin{enumerate}[leftmargin=2em,itemsep=.08em]
+  \item 理解密度是物质的一种特性，会解释密度的物理意义。
+  \item 会使用 $\rho=\dfrac{m}{V}$ 完成基础计算并写出正确单位。
+  \item 会从 $m-V$ 图像比较不同物质的密度。
+\end{enumerate}
+
+\paperpart{核心示例\quad 密度的计算与图像}
+
+\lessonsection{一、公式和单位}
+\knowledgebox{核心公式}{$\displaystyle \rho=\frac{m}{V}$。计算顺序：写公式 $\rightarrow$ 统一单位 $\rightarrow$ 代入 $\rightarrow$ 写结果和单位。}
+\knowledgebox{单位配套}{$m$ 用 $\mathrm{g}$、$V$ 用 $\mathrm{cm^3}$，则 $\rho$ 得 $\mathrm{g/cm^3}$；$m$ 用 $\mathrm{kg}$、$V$ 用 $\mathrm{m^3}$，则 $\rho$ 得 $\mathrm{kg/m^3}$。}
+
+\example{已知质量和体积求密度}
+\examplequestion{某种原创实验材料的质量为 $72\,\mathrm{g}$，体积为 $30\,\mathrm{cm^3}$。求该材料的密度。}
+\questionmeta{仓库原创演示题}{基础}{DEMO-01}
+\thinkingcontent{题目中的质量和体积单位已经配套，可直接使用密度公式。}
+\solutioncontent[2cm]{
+\[
+\rho=\frac{m}{V}=\frac{72\,\mathrm{g}}{30\,\mathrm{cm^3}}=2.4\,\mathrm{g/cm^3}.
+\]}
+\methodcontent{不能漏写单位，也不能把公式误写成 $\rho=mV$。}
+\teacherprompt{先让学生判断单位是否配套，再要求口述四步计算顺序。}
+
+\practicehead
+\resetexercise
+\exercise{某液体的质量为 $160\,\mathrm{g}$，体积为 $200\,\mathrm{cm^3}$，其密度为\blank[1.8cm]$\mathrm{g/cm^3}$。}
+\exerciseanswer{$0.8\,\mathrm{g/cm^3}$。}
+\exercise{同种材料制成的两个实心物体，体积之比为 $2:5$，则质量之比为\blank[1.5cm]，密度之比为\blank[1.5cm]。}
+\exerciseanswer{$2:5$；$1:1$。}
+
+\lessonsection{二、$m-V$ 图像}
+\knowledgebox{判断方法}{同一坐标系内，图线的斜率 $m/V$ 就是密度；直线越陡，密度越大。}
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.72cm,>=Latex]
+  \draw[->] (0,0)--(6,0) node[right] {$V/\mathrm{cm^3}$};
+  \draw[->] (0,0)--(0,7) node[above] {$m/\mathrm{g}$};
+  \foreach \x in {1,...,5} \draw (\x,.08)--(\x,-.08) node[below] {\small\x};
+  \foreach \y in {1,...,6} \draw (.08,\y)--(-.08,\y) node[left] {\small\y};
+  \draw[thick] (0,0)--(5,5) node[right] {甲};
+  \draw[thick,dashed] (0,0)--(3,6) node[right] {乙};
+\end{tikzpicture}
+
+{\small 图 1\quad 原创质量—体积关系示意图}
+\end{center}
+
+\exercise{根据图像判断，甲、乙两种物质中密度较大的是\blank[1.5cm]。}
+\exerciseanswer{乙。乙图线更陡，$m/V$ 更大。}
+\exercise{甲图线经过点 $(4\,\mathrm{cm^3},4\,\mathrm{g})$，甲的密度为\blank[1.5cm]$\mathrm{g/cm^3}$。}
+\exerciseanswer{$1.0\,\mathrm{g/cm^3}$。}
+
+\lessonsection{课堂收束}
+\begin{enumerate}[leftmargin=2em,itemsep=.15em]
+  \item 计算密度前先检查质量和体积单位是否配套。
+  \item 最终结果必须同时写数值与单位。
+  \item 比较 $m-V$ 图像的密度，本质上比较图线斜率。
+\end{enumerate}
+
+\vfill
+{\footnotesize\color{gray}本页题目、数字和 TikZ 图均为仓库原创演示，不来自教材或考试题库。}
+\end{document}
