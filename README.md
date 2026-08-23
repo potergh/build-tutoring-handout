@@ -55,34 +55,28 @@ build-tutoring-handout/
 
 Skill 会先询问实际教学经验。教师确认方向后，它再开始生产讲义。
 
+## 输出文件夹内容
+
+每个章节完成后，会在指定的章节目录中生成以下文件：
+
+```text
+章节名称/
+├─ figures/                         # 讲义配图及题目图片
+├─ 覆盖矩阵.md                      # 知识点、题型与练习覆盖情况
+├─ 章节名_教师版.tex                # 教师版编译入口
+├─ 章节名_教师版.pdf                # 含答案、解析与教学提示
+├─ 章节名_学生版.tex                # 学生版编译入口
+├─ 章节名_学生版.pdf                # 供学生上课及练习使用
+├─ 题源记录.csv                     # 例题题源及素材定位记录
+└─ 物理_讲义.tex                    # 讲义正文与核心内容母版
+```
+
+
 ## 编译公开样例
 
 需要安装 TeX Live。脚本会先从 `PATH` 查找 `xelatex`，找不到时再检查 Windows 常见盘符下的 `texlive` 目录：
+或者使用OVerleaf在线编辑，最后输出latex文件。
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\compile.ps1
-```
-
-编译完成后运行：
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\scripts\clean.ps1
-```
-
-## 发布到 GitHub
-
-先在 GitHub 网页创建一个名为 `build-tutoring-handout` 的空仓库，不要让网页自动生成 README。然后在本目录运行：
-
-```powershell
-git config user.name "你的 GitHub 用户名"
-git config user.email "你的 GitHub 邮箱或 noreply 邮箱"
-git add .
-git commit -m "Initial public release"
-git remote add origin https://github.com/你的用户名/build-tutoring-handout.git
-git push -u origin main
-```
-
-上述 `git config` 仅写入当前仓库，不修改其他项目。推送前请再次执行 `git status`，确认没有私人题库、学生信息或本地讲义成品进入提交。
 
 ## 隐私与版权
 
