@@ -1,6 +1,6 @@
-# Bundled LaTeX template guide
+# Optional bundled LaTeX example guide
 
-The fallback template is `assets/latex/physics-handout-template.tex`.
+The repository contains `assets/latex/physics-handout-template.tex` as an optional public example. It is not the default for unrelated subjects, stages, or output formats. Use it only when the user deliberately selects it or asks for a similar LaTeX pattern.
 
 ## Requirements
 
@@ -8,35 +8,33 @@ The fallback template is `assets/latex/physics-handout-template.tex`.
 - `ctexart`, `geometry`, `amsmath`, `amssymb`, `graphicx`, `tabularx`, `booktabs`, `enumitem`, `fancyhdr`, `lastpage`, `xcolor`, `tikz`, `setspace`, `hyperref`, and `needspace`
 - A CJK font configuration supported by the installed TeX Live distribution
 
-## Edition switch
+## Edition switch example
 
-The template defaults to the student edition. Define `BuildTeacher` before input to show teacher material:
+The example defaults to a learner edition. Define `BuildTeacher` before input to show instructor material:
 
 ```tex
 \def\BuildTeacher{1}
 \input{physics-handout-template.tex}
 ```
 
-The public demo uses thin wrapper files that demonstrate this pattern.
+This is an example of controlled versions, not a requirement that every handout have student and teacher editions.
 
 ## Main variables
 
-Override these before input when using the template as a shared asset:
-
 ```tex
-\newcommand{\CourseTitle}{Junior-high physics handout}
-\newcommand{\TopicTitle}{Chapter title}
-\newcommand{\LessonCode}{PHY-08-XX}
+\newcommand{\CourseTitle}{Course handout}
+\newcommand{\TopicTitle}{Topic title}
+\newcommand{\LessonCode}{COURSE-XX}
 \newcommand{\RevisionDate}{YYYY-MM-DD}
 ```
 
-## Useful macros
+## Useful example macros
 
 - `\knowledgebox{label}{content}`: compact conclusions or procedures.
 - `\example{title}` and `\examplequestion{stem}`: worked example structure.
-- `\questionmeta{source}{difficulty}{id}`: subdued source label for examples.
-- `\thinkingcontent`, `\solutioncontent`, `\methodcontent`: teacher content or student workspace.
-- `\exercise{stem}` and `\exerciseanswer{answer}`: immediate practice with edition-aware answers.
-- `\teacherprompt{prompt}`: teacher-only questioning or board-work note.
+- `\questionmeta{source}{difficulty}{id}`: subdued source label.
+- `\thinkingcontent`, `\solutioncontent`, `\methodcontent`: version-aware content or workspace.
+- `\exercise{stem}` and `\exerciseanswer{answer}`: immediate practice with controlled answers.
+- `\teacherprompt{prompt}`: instructor-only questioning or board-work note.
 
-When a user supplies another exact template, preserve that template instead of forcing this one.
+When the user supplies another template or reference, preserve that selection instead of forcing this example.

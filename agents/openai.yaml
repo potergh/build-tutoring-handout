@@ -1,7 +1,7 @@
 interface:
-  display_name: "家教讲义制作"
-  short_description: "通过教学访谈，把模板和本地题库加工为可授课的学生版与教师版讲义"
-  default_prompt: "使用 $build-tutoring-handout，先询问我的实际教学经验，再根据 LaTeX 模板、题库和章节范围制作学生版与教师版讲义。"
+  display_name: "学科讲义制作"
+  short_description: "深入分析题库并通过多轮访谈，确认方案后制作多格式学科讲义"
+  default_prompt: "使用 $build-tutoring-handout，分析我的题库并进行多轮需求访谈，将讲义制作方案写入输出目录，待我批准后再生成所选格式。"
 
 policy:
   allow_implicit_invocation: true
