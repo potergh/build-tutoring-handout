@@ -7,7 +7,12 @@ A handout is a classroom-ready or self-study-ready learning artifact, not a mini
 ## Sources and content
 
 - Prefer user-designated materials. Enumerate the relevant source range before selecting content.
-- Accept mixed source formats and record files that cannot be parsed, require OCR, lack answers, or conflict with another source.
+- **Classify every source file by parseability before content selection:**
+  - **Tier 1 — directly parseable**: native text PDF, DOCX with extractable text, PPTX, LaTeX, Markdown, plain text, spreadsheets.
+  - **Tier 2 — needs OCR**: scanned PDF, image-only PDF, photos. Run OCR and save recognized text; flag low-confidence passages.
+  - **Tier 3 — needs media extraction**: DOCX/PPTX with embedded images, diagrams, or apparatus. Extract media binaries from the source container into the workspace before production.
+  - **Tier 4 — cannot be handled reliably**: corrupted, DRM-protected, or unsupported formats. Report and ask for an alternative.
+- Record files that cannot be parsed, require OCR, lack answers, or conflict with another source. Never silently skip a tier-2 or tier-3 file.
 - Select examples and exercises by teaching function, not by source frequency or fixed quotas.
 - Use different sources or variants only when they add a representation, trap, method, difficulty step, or assessment function.
 - Never label adapted content as an unchanged original. Keep source and adaptation status traceable.
@@ -20,6 +25,16 @@ Suggested source-ledger fields:
 ## Media and extraction
 
 - Use authorized source media. Do not replace authentic evidence, diagrams, apparatus, graphs, or screenshots with invented approximations.
+- **OCR standard (tier 2):**
+  - Run OCR on every scanned or image-only page before content selection.
+  - Save the recognized text as a sidecar file alongside the original; do not overwrite the source.
+  - Record OCR engine, language, and confidence. Flag passages below a reasonable confidence threshold for manual review.
+  - Treat OCR output as a draft: verify formulas, units, names, and numbers against the original image before using them in the handout.
+- **Image extraction standard (tier 3):**
+  - Extract embedded images from DOCX/PPTX by unpacking the source container (e.g. `word/media/` inside a `.docx`) rather than screenshotting or re-rendering.
+  - Save extracted assets to a workspace media directory with stable filenames that map back to the source file and location.
+  - Keep the original resolution and format; convert only when the target output format requires it, and preserve a copy of the original.
+  - In the final handout, insert extracted assets as real images — never as text descriptions, placeholders, or "见原图" notes.
 - Extract editable text when practical and keep only essential visual information in raster crops.
 - Verify numbers, units, notation, labels, scales, options, formulas, and reference answers.
 - Inspect every crop or media frame at its final display or print size.
@@ -38,6 +53,17 @@ Suggested source-ledger fields:
 - Do not shrink text merely to reduce page or slide count. Shorten, restructure, or select a more suitable layout.
 - Keep related stems, figures, options, explanations, and answers together where the chosen format permits.
 - Match the delivery medium: printable handouts, editable documents, LaTeX output, and classroom slides require different pacing and layout decisions.
+
+## Length and density
+
+- **Honor the approved length budget.** The plan must state a target page/word count and a per-section allocation; production must track actual length against it.
+- **Three density modes**, confirmed during interview:
+  - **Concise outline**: key points, minimal examples, light practice — suitable for review or quick reference.
+  - **Standard explanation**: concept + worked example + immediate practice — the default for most lessons.
+  - **Dense practice**: heavy exercise volume with brief explanations — suitable for drill sessions or exam prep.
+- If a draft exceeds the budget, compress by reducing redundant explanations, merging similar practice items, or cutting lower-priority content — **never by shrinking font size, margins, or line spacing**.
+- One-to-one lessons and large-class lessons need different density: a four-hour one-to-one session should not automatically produce dozens of pages. Confirm the expected in-class usage ratio (how much is taught vs. left for independent work).
+- Record any length deviation from the approved budget in the plan and the completion report.
 
 ## Acceptance
 
