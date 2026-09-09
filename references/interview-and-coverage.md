@@ -30,7 +30,43 @@ Present findings from the source bank before asking the user to decide:
 
 Ask the user to confirm priorities, exclusions, preferred source types, difficulty target, question mix, and how to handle missing or uncertain material.
 
-## Round 3: teaching design
+## Round 3: visual draft (mindmaps)
+
+After the source scope and priorities are confirmed in Round 2, generate two mindmaps as **discussion drafts** — not final content. Their purpose is to let the user see the planned structure at a glance and mark changes directly, before any teaching design or writing begins.
+
+### Two required mindmaps
+
+1. **Knowledge-point mindmap (`知识点导图`)**:
+   - Root: the lesson topic or unit title.
+   - Level 1: major sections / knowledge modules in proposed teaching order.
+   - Level 2: specific knowledge points, concepts, formulas, methods, or skills under each module.
+   - Level 3 (where useful): prerequisites, common errors, key representations, or cross-point links.
+   - Mark each node with priority: `★核心` / `☆重点` / `○了解` / `△待确认`.
+   - Note prerequisites as dashed links or parenthetical tags, e.g. `(前置: 一元一次方程)`.
+
+2. **Question-distribution mindmap (`题目导图`)**:
+   - Root: the lesson topic.
+   - Level 1: question types or practice modules (e.g. 概念辨析, 基础计算, 综合应用, 易错题).
+   - Level 2: specific question groups or individual candidate questions, tagged with difficulty `[易]/[中]/[难]` and source locator.
+   - Level 3 (where useful): intended teaching function — `例题` / `即时练习` / `独立练习` / `变式` / `拓展`.
+   - Show count and difficulty spread per branch so the user can spot imbalance.
+
+### Format
+
+- **Primary format: Markdown nested list.** This is universally editable in any text editor and is the canonical version the user modifies.
+- **Supplementary format: Mermaid `mindmap` code block.** Include it when the user's viewing tool supports Mermaid rendering. The Mermaid version is generated from the same nested-list content; if they diverge, the Markdown list is authoritative.
+- Save the drafts to the output directory as `知识点导图.md` and `题目导图.md`, and also embed the final approved versions in `讲义制作方案.md`.
+
+### Revision loop
+
+1. Present both mindmaps and ask the user to review for: missing points, extra points, wrong order, merges/splits, difficulty imbalance, and priority mislabeling.
+2. The user may mark changes directly on the Markdown list (e.g. strikethrough, comments, reordering) or describe them in chat.
+3. Apply all marked changes, summarize what changed, and present the revised version.
+4. Repeat until the user confirms the structure is correct. **Do not proceed to teaching design (Round 4) until both mindmaps are approved.**
+
+Read [references/mindmap-guide.md](references/mindmap-guide.md) for detailed format rules, Mermaid syntax, and worked examples.
+
+## Round 4: teaching design
 
 Confirm:
 
@@ -42,7 +78,7 @@ Confirm:
 - answer depth, solution style, teacher prompts, and workspace requirements for every requested version;
 - acceptance criteria for classroom use.
 
-## Round 4 and later: plan review
+## Round 5 and later: plan review
 
 Write `讲义制作方案.md` to the output directory and set status to `等待批准`. Show the user the complete framework and exact file list. Ask what needs modification.
 
@@ -72,16 +108,17 @@ Continue until the user confirms that requirements, structure, versions, formats
 ## 二、题库与材料清单（含可解析性分级与 OCR/图片抽取计划）
 ## 三、内容和题型分析
 ## 四、教学目标与内容边界
-## 五、讲义整体框架
-## 六、篇幅预算（各章节页数分配表）
-## 七、例题、练习与难度设计
-## 八、版本设计
-## 九、模板与视觉规范
-## 十、输出格式与文件清单
-## 十一、答案、题源与素材处理
-## 十二、验收标准
-## 十三、风险、缺失材料与待确认事项
-## 十四、修改记录与最终批准
+## 五、知识结构与题目分布思维导图（已批准版本）
+## 六、讲义整体框架
+## 七、篇幅预算（各章节页数分配表）
+## 八、例题、练习与难度设计
+## 九、版本设计
+## 十、模板与视觉规范
+## 十一、输出格式与文件清单
+## 十二、答案、题源与素材处理
+## 十三、验收标准
+## 十四、风险、缺失材料与待确认事项
+## 十五、修改记录与最终批准
 ```
 
 ## Coverage matrix after approval

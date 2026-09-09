@@ -9,7 +9,8 @@ Based on user feedback from the skill discussion group:
 - **DOCX as default output format**: Word (DOCX) is now the recommended default primary format; LaTeX is explicitly marked as optional for technical users only. Added a deterministic DOCX generation path and warned against fake "转 Word" results.
 - **Length budget and density control**: added target page count, per-section allocation, and three density modes (concise outline / standard explanation / dense practice) to prevent handouts from ballooning to dozens of pages. Drafts that exceed budget must compress content, not shrink fonts.
 - **Fast draft mode**: optional mode that produces structure and question stems first, deferring images and full answers to a second pass.
-- Updated `讲义制作方案.md` template to include length budget, source parseability summary, and production mode fields.
+- **Visual discussion drafts (mindmaps)**: added a new Round 3 checkpoint that generates a knowledge-point mindmap and a question-distribution mindmap after source analysis and before teaching design. Both are produced as editable Markdown nested lists (canonical) plus Mermaid `mindmap` renderings. Users mark additions, deletions, reordering, merges, and splits directly on the draft. The approved mindmaps are embedded in the plan and drive the coverage matrix and section outline. Added `references/mindmap-guide.md` with full format rules, worked examples, and a revision workflow.
+- Updated `讲义制作方案.md` template to include length budget, source parseability summary, production mode, and approved mindmap fields.
 
 ## 1.1.0 — 2026-08-26
 

@@ -51,8 +51,9 @@ At minimum, separate these checkpoints:
 
 1. **Purpose and delivery**: learners, teaching scenario, lesson time, requested versions, primary format, derived formats, intended use, **target page count or length range**, **handout density (concise outline / standard explanation / dense practice)**, and whether a **fast draft mode** is desired (structure and stems first, images and full answers deferred).
 2. **Source-analysis decisions**: priorities, exclusions, difficulty, question types, source preferences, missing content, uncertain answers, and **confirmation of how tier-2 (OCR) and tier-3 (media extraction) files will be handled**, including any files the user should re-supply in another format.
-3. **Teaching design**: sequence, explanation method, examples, practice density, images, answer depth, classroom prompts, and assessment needs.
-4. **Framework and file review**: inspect the complete Markdown plan, request modifications, update it, and review again.
+3. **Visual draft (mindmaps)**: after source scope is confirmed, generate a **knowledge-point mindmap** and a **question-distribution mindmap** as discussion drafts. Present them in Markdown nested-list form (universally editable) plus a Mermaid `mindmap` code block when the user's tool supports rendering. Ask the user to mark additions, deletions, reordering, merges, and splits directly on the draft. Revise until the structure matches the user's teaching intent. Read [references/mindmap-guide.md](references/mindmap-guide.md) for format rules and examples.
+4. **Teaching design**: sequence, explanation method, examples, practice density, images, answer depth, classroom prompts, and assessment needs — **grounded in the approved mindmap structure**.
+5. **Framework and file review**: inspect the complete Markdown plan, request modifications, update it, and review again.
 
 After each round, summarize resolved decisions, changes, and open questions. Continue targeted rounds until the user says the requirements and framework are correct.
 
@@ -64,6 +65,7 @@ Create `讲义制作方案.md` in the selected output directory before producing
 - **length budget: target page/word count, density mode, and a per-section page allocation table**;
 - source-bank findings, question-type analysis, and **source parseability tier summary with the OCR / media-extraction plan for each tier-2 and tier-3 file**;
 - content boundary, prerequisites, sequence, and learning actions;
+- **approved knowledge-point mindmap and question-distribution mindmap (final version, embedded in the plan)**;
 - proposed sections, examples, practice, difficulty progression, and image needs;
 - custom version names and the content differences between versions;
 - template/reference interpretation and permitted layout changes;
@@ -83,7 +85,7 @@ Before approval, allowed work is limited to read-only inspection, source indexin
 ## Production workflow after approval
 
 1. Freeze the approved decisions in `讲义制作方案.md` and set its status to `已批准制作`.
-2. Build a coverage matrix that maps each required learning action to explanation, example, immediate practice, image need, common error, depth, and source status.
+2. Build a coverage matrix that maps each required learning action to explanation, example, immediate practice, image need, common error, depth, and source status. **Derive the matrix's content points and sequence directly from the approved mindmaps; if a node in the mindmap has no corresponding coverage row, flag it before continuing.**
 3. **Pre-process source materials before content selection**:
    - For every tier-2 file, run OCR and save the recognized text alongside the original; record OCR confidence and flag low-confidence passages for manual review.
    - For every tier-3 file, extract embedded images/media from the source container into the workspace media directory; map each extracted asset to its source location and intended use.
